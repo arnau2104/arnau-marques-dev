@@ -1,0 +1,74 @@
+<canvas id="starfield" class="fixed inset-0 w-full h-full pointer-events-none" style="z-index: 0;" />
+
+<script type="text/javascript">
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  // Crear estrellas con profundidad para parallax
+  const stars = [];
+  const starCount = 250;
+
+  for (let i = 0; i < starCount; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 2,
+      speed: Math.random() * 0.1 + 0.05,  // velocidad base
+      layer: Math.random() * 3 + 1,       // capa para parallax
+      opacity: Math.random() * 0.5 + 0.3,
+      deltaOpacity: Math.random() * 0.02  // para parpadeo
+    });
+  }
+
+  let mouseX = 0;
+  let mouseY = 0;
+
+  // Seguimiento del mouse para parallax
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX / canvas.width - 0.5;
+    mouseY = e.clientY / canvas.height - 0.5;
+  });
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (const star of stars) {
+      // Parallax según la capa y posición del mouse
+      const offsetX = mouseX * 50 / star.layer;
+      const offsetY = mouseY * 50 / star.layer;
+
+      // Parpadeo
+      star.opacity += star.deltaOpacity;
+      if (star.opacity > 1 || star.opacity < 0.3) star.deltaOpacity *= -1;
+
+      ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+      ctx.beginPath();
+      ctx.arc(star.x + offsetX, star.y + offsetY, star.size, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Movimiento vertical (simulando avance espacial)
+      star.y += star.speed * star.layer;
+
+      // Reset cuando sale de la pantalla
+      if (star.y > canvas.height) {
+        star.y = 0;
+        star.x = Math.random() * canvas.width;
+      }
+      if (star.x > canvas.width) {
+        star.x = 0;
+      }
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>

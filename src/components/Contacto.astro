@@ -1,0 +1,56 @@
+---
+
+import Gmail from "../svgs/gmail.astro"
+import Github from "../svgs/github.astro"
+
+
+---
+
+<section class=" bg-bg2 mt-28 w-full py-10">
+
+    <h2 class="text-accent_dark text-4xl text-center" id="contacto">Contacto</h2>
+      <form class="flex justify-center gap-20 flex-wrap  p-5 rounded-xl mt-10 w-full" name="contactForm">
+        <div class="flex flex-col gap-8 bg-[#843efdf5] p-8 rounded-xl w-[500px]">
+            <input class="rounded-xl px-5 py-2 bg-primary text-primary_dark placeholder-secondary_dark" type="text" name="name" id="" placeholder="Nombre">
+            <input  class="rounded-xl px-5 py-2 bg-primary text-primary_dark placeholder-secondary_dark" type="email" name="email" placeholder="Email">
+            <textarea id="mensaje"   class="rounded-xl px-5 py-2 bg-primary text-primary_dark placeholder-secondary_dark resize-none" name="mensaje" placeholder="Dejame un mensaje"></textarea>
+
+            <button class="bg-primary text-accent_purple rounded-xl px5 py-2"><i class="fa-regular fa-paper-plane"></i> Enviar Mensaje</button>
+
+        </div>
+
+        <div class=" flex flex-col justify-between gap-9   w-[400px] text-center">
+           
+            <div class=" bg-[#843efdf5] p-5 flex flex-col justify-self-center gap-5 rounded-xl">
+                 <p class="text-center text-primary text-xl">Conecta conmigo</p>
+                <a class="text-secondary flex items-center gap-3" href="mailto:armarquesabello@gmail.com"><Gmail class="w-7" /> armarquesabello@gmail.com</a>
+                <a class="text-secondary flex items-center gap-3" href="https://github.com/arnau2104"><Github class="w-7" /> github.com/arnau2104</a>
+                <a class="text-secondary flex items-center gap-3" href="https://github.com/arnau2104"><i class="fa-solid fa-phone w-7"></i> 653 590 801</a>
+            </div>
+
+            <div class="bg-[#843efdf5] p-5 rounded-xl">
+                    <p class="text-primary text-xl text-center mt-2">Hablame, sin ningún compromiso</p>
+            </div>
+
+        </div>
+
+    </form>
+
+</section>
+
+<script>
+
+    let mensaje = document.getElementById('mensaje');
+    if(mensaje) {
+        mensaje.addEventListener('input', (e)=> {
+            let textarea = document.getElementById('mensaje');
+            if(textarea) {
+                textarea.style.height = "auto";
+                textarea.style.height = textarea.scrollHeight + "px";
+            }
+        })
+    }
+
+      
+    
+</script>

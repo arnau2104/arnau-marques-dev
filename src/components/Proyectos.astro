@@ -1,0 +1,143 @@
+---
+
+import Css from "../svgs/css.astro";
+import Html from "../svgs/html.astro";
+import Javascript from "../svgs/javascript.astro";
+import React from "../svgs/react.astro";
+import Firebase from "../svgs/firebase.astro";
+import Tailwind from "../svgs/tailwind.astro";
+import Mariadb from "../svgs/mariadb.astro";
+import Github from "../svgs/github.astro";
+import Redsys from "../svgs/redsys.astro";
+import Prestashop from "../svgs/prestashop.astro";
+import Wordpress from "../svgs/wordpress.astro"
+const tecnologies = {
+    CSS : {
+        name: "CSS",
+        icon: Css, 
+        style : "bg-[#2340b1] text-primary"
+    },
+    HTML : {
+        name: "HTML5",
+        icon: Html,
+        style : "bg-[#c33f1a] text-primary"
+    },
+    JS : {
+        name: "JavaScript",
+        icon: Javascript,
+        style : "bg-[#b8a930] text-primary_dark"
+    },
+    REACT : {
+        name: "React",
+        icon: React,
+        style : "bg-[#264de4] text-primary"
+    },
+    FIREBASE : {
+        name: "Firebase",
+        icon: Firebase,
+        style : "bg-[#264de4] text-primary"
+    },
+    TAILWIND : {
+        name: "Tailwind CSS",
+        icon: Tailwind,
+        style : "bg-[#264de4] text-primary"
+    },
+    MARIADB : {
+        name: "MariaDB",
+        icon: Mariadb,
+        style : "bg-[#003545] text-primary"
+    },
+    GITHUB : {
+        name: "GitHub",
+        icon: Github,
+        style : "bg-[#264de4] text-primary"
+    },
+    REDSYS : {
+        name: "Redsys",
+        icon: Redsys,
+        style : "bg-[#974019] text-primary"
+    },
+    PRESTASHOP : {
+        name: "PrestaShop",
+        icon: Prestashop,
+        style: "bg-[#0e0e3c] text-primary"
+    },
+    WORDPRESS : {
+        name: "WordPress",
+        icon: Wordpress,
+        style: "bg-[#21759b] text-primary"
+    }
+}
+
+const projects = {
+    Tortugues : {
+        name : "Tortugues Runners Menorca",
+        description: "Sitio web desarrollado para el club de corredores Tortugues Runners Menorca, con el objetivo de mostrar información del club, gestionar las inscripciones de etapas y gestionar las altas de socios al club y los pagos de la pagina web.",
+        preview: "../public/projects/tortugues.png",
+        tecnologies : [tecnologies.HTML ,tecnologies.CSS, tecnologies.JS, tecnologies.MARIADB , tecnologies.REDSYS],
+        url : "https://tortuguesrunnersmenorca.com/",
+        urlCode : "" 
+    }
+    ,
+    AntiguitatsMenorquines : {
+        name : "Antiguitats Menorquines",
+        description : "Tienda online para Antiguitats Menorquines, un comercio de antigüedades ubicado en Ciutadella de Menorca. El sitio web presenta información sobre la empresa, permite explorar un catálogo detallado de productos y ofrece la posibilidad de realizar compras directamente desde la plataforma.",
+        preview: "../public/projects/antiguitatsmenorquines.png",
+        tecnologies : [tecnologies.PRESTASHOP],
+        url : "https://antiguitatsmenorquines.com/",
+        urlCode : ""
+    },
+    IguanaBoats : {
+        name: "IguanaBoats",
+        description: "Estilización realizada durante las prácticas del grado para una empresa de alquiler de barcos en Ciutadella. El proyecto consistió en desarrollar el CSS de la página a partir de un diseño proporcionado, permitiendo a los usuarios conocer más sobre la empresa Grupo Iguana y realizar reservas de barcos.",
+        preview: "../public/projects/iguanaboats.png",
+        tecnologies : [tecnologies.CSS],
+        url: "https://www.iguanaboats.com/",
+        urlCode: ""
+    },
+    TempoBoats : {
+        name: "TempoBoats",
+        description: `Web desarrollada en conjunto con www.nextbit.es para un servicio de alquiler de barcos en Fornells. La página muestra información sobre la empresa, detalla las tarifas disponibles y permite a los usuarios reservar y alquilar barcos directamente desde la plataforma.`,
+        preview: "../public/projects/tempoboats.png",
+        tecnologies : [tecnologies.WORDPRESS],
+        url: "https://tempoboatsmenorca.com/",
+        urlCode: ""
+    }
+}
+
+const projectsList = Object.values(projects);
+
+--- 
+<section class="pt-20 t-32 pb-10 w-full">
+    <h2 id="proyectos" class="text-accent_dark text-center text-4xl md:text-5xl"> TRABAJOS REALIZADOS</h2>
+    <section class="mt-10 flex flex-col  gap-20 flex-wrap justify-self-center">
+        {projectsList.map((project) => (
+            <article class="flex gap-5 p-3 justify-center flex-wrap text-primary_dark ">
+                <div class="max-w-xl">
+                    <img class="w-full rounded-xl" src={project.preview} alt=""/>
+                </div>
+                <div class="flex flex-col gap-2 max-w-xl max-sm:items-center">
+                        <h3 class="text-3xl">{project.name}</h3>
+                         <div class="flex flex-wrap gap-2 mt-3">
+                            {project.tecnologies.map((tech) => (
+                                <span class={` flex justify-center items-center gap-2 rounded-full  ${tech.style} py-1 px-2`}>
+                                    <tech.icon class="size-5" /> 
+                                    {tech.name}
+                                </span>
+                            ))}
+                        </div>
+                        <p class="w-xl mt-4 text-secondary_dark max-[500px]:text-[15px]">{project.description}</p>
+
+                         <div class="flex gap-4 justify-self-end mt-4 items-center max-sm:self-start ">
+                            <a class="flex gap-2 items-center rounded-full py-2 px-3 bg-primary_dark text-primary" href={`${project.url}`}> <i class="fa-solid fa-link"></i> Preview</a>
+                            {  project.urlCode && ( <a class="flex gap-2 items-center py-2 px-4 rounded-full text-primary bg-neutral-300/20" href={`${project.urlCode}`}> <tecnologies.GITHUB.icon class="size-5" /> Code</a> ) }
+                        </div>
+                   
+                </div>
+            
+            </article>
+
+        ))}
+
+    </section>
+</section>
