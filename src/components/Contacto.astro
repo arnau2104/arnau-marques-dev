@@ -1,35 +1,40 @@
 ---
-
 import Gmail from "../svgs/gmail.astro"
 import Github from "../svgs/github.astro"
+import Spinner from "./spinner.astro"
+import Linkedin from "@/svgs/linkedin.astro"
 
 
 ---
 
 <section class=" bg-bg2 mt-28 w-full py-10">
 
+    <Spinner id="spinner" />
+
     <h2 class="text-accent_dark text-4xl text-center" id="contacto">Contacto</h2>
-      <form class="flex justify-center gap-20 flex-wrap  p-5 rounded-xl mt-10 w-full" name="contactForm">
+      <form class="flex justify-center gap-20 flex-wrap  p-5 rounded-xl mt-10 w-full" id="contactForm" name="contactForm" >
         <div class="flex flex-col gap-8 bg-[#843efdf5] p-8 rounded-xl w-[500px]">
-            <input class="rounded-xl px-5 py-2 bg-primary text-primary_dark placeholder-secondary_dark" type="text" name="name" id="" placeholder="Nombre">
-            <input  class="rounded-xl px-5 py-2 bg-primary text-primary_dark placeholder-secondary_dark" type="email" name="email" placeholder="Email">
-            <textarea id="mensaje"   class="rounded-xl px-5 py-2 bg-primary text-primary_dark placeholder-secondary_dark resize-none" name="mensaje" placeholder="Dejame un mensaje"></textarea>
+            <input class="rounded-xl px-5 py-2 bg-primary text-primary_dark placeholder-secondary_dark" required type="text" name="name" id="" placeholder="Nombre">
+            <input  class="rounded-xl px-5 py-2 bg-primary text-primary_dark placeholder-secondary_dark" required type="email" name="email" placeholder="Email">
+            <textarea id="message"   class="rounded-xl px-5 py-2 bg-primary text-primary_dark placeholder-secondary_dark resize-none" required name="message" placeholder="Dejame un mensaje"></textarea>
 
             <button class="bg-primary text-accent_purple rounded-xl px5 py-2"><i class="fa-regular fa-paper-plane"></i> Enviar Mensaje</button>
-
+            <p id="result" class="text-center text-primary"></p>
         </div>
 
         <div class=" flex flex-col justify-between gap-9   w-[400px] text-center">
            
             <div class=" bg-[#843efdf5] p-5 flex flex-col justify-self-center gap-5 rounded-xl">
-                 <p class="text-center text-primary text-xl">Conecta conmigo</p>
-                <a class="text-secondary flex items-center gap-3" href="mailto:armarquesabello@gmail.com"><Gmail class="w-7" /> armarquesabello@gmail.com</a>
-                <a class="text-secondary flex items-center gap-3" href="https://github.com/arnau2104"><Github class="w-7" /> github.com/arnau2104</a>
-                <a class="text-secondary flex items-center gap-3" href="https://github.com/arnau2104"><i class="fa-solid fa-phone w-7"></i> 653 590 801</a>
+                <p class="text-center text-primary text-xl">Conecta conmigo</p>
+                <a class="text-primary flex items-center gap-3" href="mailto:info@arnaumarques.dev"><Gmail class="w-7" /> info@arnaumarques.dev</a>
+                <a class="text-primary flex items-center gap-3" href="https://www.linkedin.com/in/arnau-marques-abello-3441493a0/"><div class="bg-white rounded-md"><Linkedin class="w-7" /></div>Arnau Marques</a>
+                <a class="text-primary flex items-center gap-3" href="https://github.com/arnau2104"><i class="fa-solid fa-phone w-7"></i> 653 590 801</a>                
+                <a class="text-primary flex items-center gap-3" href="https://github.com/arnau2104"><Github class="w-7" /> github.com/arnau2104</a>
+
             </div>
 
             <div class="bg-[#843efdf5] p-5 rounded-xl">
-                    <p class="text-primary text-xl text-center mt-2">Hablame, sin ningún compromiso</p>
+                    <p class="text-primary text-xl text-center mt-2">Háblame, sin ningún compromiso</p>
             </div>
 
         </div>
@@ -38,18 +43,87 @@ import Github from "../svgs/github.astro"
 
 </section>
 
-<script>
+<script type="module">
 
-    let mensaje = document.getElementById('mensaje');
+    function esEmailValid(input) {
+    // javascript validació email regex
+    const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    // return re.test(String(email).toLowerCase()); // retorna true o flase
+
+    if(re.test(String(input).toLowerCase())) {
+       return true;
+    }else {
+        return false;
+    }
+}
+
+
+    let mensaje = document.getElementById('message');
     if(mensaje) {
         mensaje.addEventListener('input', (e)=> {
-            let textarea = document.getElementById('mensaje');
+            let textarea = document.getElementById('message');
             if(textarea) {
                 textarea.style.height = "auto";
                 textarea.style.height = textarea.scrollHeight + "px";
             }
         })
     }
+
+
+    document.getElementById("contactForm")?.addEventListener("submit",(e)=> {
+        e.preventDefault();
+
+         let spinner = document.getElementById("spinner");
+        spinner.classList.add('active');
+
+        let result = document.getElementById("result");
+        result.textContent = '';
+
+        let form = document.getElementById("contactForm");
+        const name = form.name.value;
+        const email = form.email.value;
+        const message = form.message.value
+
+        if(esEmailValid(email) == true) {
+
+            // console.log(name,mail,message);
+            let dataToSend = `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&message=${encodeURIComponent(message)}`;
+
+            const xhttp = new XMLHttpRequest();
+
+            xhttp.onload = function () {
+                setTimeout(()=> {
+  
+                    spinner.classList.remove('active');
+
+                    let response = this.responseText;
+                    console.log(response);
+                    let result = document.getElementById("result");
+
+                    if(response == '1') {
+                       
+                       let form = document.getElementById("contactForm");
+                       form.name.value = '';
+                       form.email.value = '';
+                       form.message.value = '';
+
+                        result.textContent = "¡Mensaje enviado correctamente!";
+                    }else {
+                        result.textContent = "Vaya, ha habido un error, intentalo de nuevo"
+                    }
+                },1000)
+            }
+            
+            xhttp.open("POST", "/sendMail.php",true);
+            xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+            xhttp.send(dataToSend);
+
+         }else {
+            result.textContent = 'Porfavor, introduzca un email valido';
+        }
+        
+       
+    })
 
       
     

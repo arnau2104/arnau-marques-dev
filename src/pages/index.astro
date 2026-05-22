@@ -7,25 +7,38 @@ import Sobremi from "../components/Sobremi.astro";
 import Gmail from '../svgs/gmail.astro';
 import Github from '../svgs/github.astro';
 import Contacto from '../components/Contacto.astro';
-import { Meteors } from "@/components/ui/meteors"
+import SplitText from '../components/SplitText';
+import Precios from '@/components/Precios.astro';
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	
-		
-		<main class="flex-1 relative z-10 flex flex-col items-center ">
-      <div id="background" class="min-h-screen w-full">
-         <div class="relative h-[500px] w-full overflow-hidden">
-  <Meteors client:load />
-</div>
+		<main class="flex-1 relative  flex flex-col items-center ">
+      <div id="background" class="min-h-dvh w-full">
+
         <!-- <Header /> -->
+         <!-- <div class="flex justify-self-center">
+         <SplitText client:load     
+            text="Hola, soy Arnau Marqués"
+            className="mt-60 text-center text-[50px]  text-primary max-[500px]:text-[35px]"
+            delay={100}
+            duration={0.6}
+            ease="power3.out"
+            splitType="chars"
+            from={{ opacity: 0, y: 40 }}
+            to={{ opacity: 1, y: 0 }}
+            threshold={0.1}
+            rootMargin="-100px"
+            tag='h2' 
+            textAlign="center"
+         />
+         </div> -->
         <h2 class=" mt-60 text-center text-[50px]  text-primary max-[500px]:text-[35px]">Hola, soy Arnau Marqués</h2>
         <div class="h-1 w-32 mx-auto mb-4 rounded-full bg-gradient-to-bl from-violet-500 to-fuchsia-500"></div>
-        <h4 class="text-secondary text-[35px] text-center max-[500px]:text-[25px]">Desarrollador Web Freelance</h4>
-        <p class="mt-20 mb-5 text-center text-[20px] text-primary max-[500px]:text-[18px]">Creo soluciones digitales modernas y únicas</p>
+          <h4 class="text-secondary text-[35px] text-center max-[500px]:text-[25px]">Desarrollador Web Freelance</h4>
+        <p class="mt-20 mb-5 text-center text-[20px] text-primary max-[500px]:text-[16px]">Creo soluciones digitales modernas y únicas</p>
         <div class="justify-self-center flex items-center gap-10 max-[500px]:flex-col max-[500px]:w-full max-[500px]:  ">  
           <a class="text-xl px-8 py-5 rounded-2xl text-primary border-accent_purple border transition-colors  duration-300 bg-accent_purple hover:text-primary hover:bg-transparent max-[500px]:w-[calc(100vw-100px)] max-[500px]:text-center" href="#proyectos">Ver proyectos</a>
           <a class="text-xl px-8 py-5 rounded-2xl text-primary border-accent_purple border transition-colors  duration-300 hover:bg-accent_purple hover:text-white max-[500px]:w-[calc(100vw-100px)] max-[500px]:text-center" href="#contacto"> <i class="fa-solid fa-envelope text-xl"></i> Contactar</a>
@@ -35,8 +48,8 @@ import { Meteors } from "@/components/ui/meteors"
       <section class=" bg-white w-full  flex flex-col items-center">
         <!-- <div class="h-12 bg-gradient-to-b from-black to-white"></div> -->
         <Sobremi />
+        <!-- <Precios /> -->
         <Proyectos />
-
         <Contacto />
       </section>
 		</main>
